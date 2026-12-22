@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use the proofs or counterexamples in this collection."
+type: software
+title: "Formal Resolutions (Lean formalization)"
+authors:
+  - family-names: Benenson
+    given-names: Adam
+    orcid: "https://orcid.org/0009-0004-9410-929X"
+version: "1.0.0"
+date-released: 2026-12-22
+license: Apache-2.0
+repository-code: "https://github.com/abenenson/formal-resolutions"
+abstract: >-
+  Lean 4 proofs and counterexamples for six questions in analysis,
+  combinatorics, geometry, probability and quantum information.
+  Each entry links the source question to a precise formal statement
+  and explains the proof and its scope.
+keywords:
+  - Lean 4
+  - formal verification
+  - Mathlib
+  - mathematics
+  - theorem proving
+  - counterexamples
