@@ -20,22 +20,29 @@ also at n = 1 to specify the missing second step. Lean index i denotes site i + 
 with each site j ≥ 2 where ⌊j^(3/4)⌋ increases. Both sets grow by inclusion,
 as in Definitions 1.1–1.2. The [count](Schedule.lean) is ⌊n^(3/4)⌋ − 1.
 The [conditional drift](Drift.lean) is that count divided by 2n, and
-the variance is at most n. At n = 2t⁴ the mean is at least (t³ − 1)/4.
+the variance is at most n. At n = 2t⁴ and t ≥ 2, the mean is at least
+[t³/4](Below.lean#L44-L62). The estimate includes the drift of at least 1/4
+already accumulated by time 8.
 The probability of falling below (t³ − 1)/8 tends to zero. Thus Sₙ/√n
 escapes every bounded interval along these times.
 
 **B · Joint law.** Keep A’s parameters and times n = 2t⁴. One fair coin
 selects A or no tampering forever. The coin is independent of the drivers.
 The resulting positions depend on it.
-Both schedules have density zero. For any deterministic center aₙ, one
-branch mean is at least t³/8 away for t ≥ 2. [Chebyshev’s inequality](Mixture.lean)
+Both schedules have density zero. The untampered branch has mean zero.
+By A the two means differ by at least t³/4 for t ≥ 2, so at least one
+lies at distance t³/8 or more from any deterministic center aₙ.
+[Chebyshev’s inequality](Mixture.lean)
 gives probability at least (1 − 512/t²)/2 of distance at least t³/16.
 At every radius R√n with R > 0 the tail has lower limit at least 1/2.
 Both failures of [tightness](Tightness.lean) hold for the marginal laws.
 
 **C · Critical scale.** Take p = 3/4, λ = 1/2. Start with empty masks for n < 4,
-then tamper with the first ⌈n/√(1 + log n)⌉ sites. This proper, sparse prefix
-need not be nested. [Sign reversal](Symmetry.lean) gives zero mean.
+then tamper with the first ⌈n/√(1 + log n)⌉ sites. These prefixes grow by
+inclusion, but the untampered sets do not. For example, site 1 is untampered
+at n = 3 and tampered at n = 4. Thus C uses the general masks in equations
+(1.3)–(1.4). Definitions 1.1–1.2 require both sets to grow by inclusion.
+[Sign reversal](Symmetry.lean) gives zero mean.
 [Positive pair correlations](Correlation.lean) bound the contribution removed
 by the prefix. [Telescoping](Envelope.lean) bounds the mean square of
 Sₙ/√(n log n) by 3√(1 + log n)/log n for n ≥ 2. This tends to zero,
