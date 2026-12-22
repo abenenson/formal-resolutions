@@ -8,6 +8,11 @@ authors:
     orcid: "https://orcid.org/0009-0004-9410-929X"
 version: "1.0.0"
 date-released: 2026-12-22
+doi: 10.5281/zenodo.25537717
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25537716
+    description: Software concept DOI (all versions)
 license: Apache-2.0
 repository-code: "https://github.com/abenenson/formal-resolutions"
 abstract: >-

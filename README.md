@@ -115,3 +115,8 @@ the original. The series entry retains three [PowerSeries definitions](SeriesPos
 and the [rational conjecture](SeriesPositivity/Bridge.lean#L23-L31). Compile separately from
 PaperLib because the compatibility declarations keep their original names in
 `PaperLib.MeasureTheory`, `PowerSeries` and `Combinatorics`.
+
+## Cite the collection
+
+Cite [Formal Resolutions v1.0.0](https://doi.org/10.5281/zenodo.25537717) for the proofs in this release.
+Use the [DOI for all versions](https://doi.org/10.5281/zenodo.25537716) to cite the collection as a whole.
