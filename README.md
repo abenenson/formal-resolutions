@@ -37,7 +37,10 @@ càdlàg Markov process at deterministic times.
 ## Check a result
 
 - **Maximal variation.** A mixture of two centered boxes disproves the general
-  assertion for radially nonincreasing kernels. This leaves the centered single-box case unresolved.
+  assertion for radially nonincreasing kernels. Lean proves a strict variation gap
+  for every representative of the output. The distributional conclusion uses
+  the one-dimensional BV representative theorem outside Lean. The centered
+  single-box case remains open.
 - **Stiefel distance.** For every p < n < 2p, fix the pair of frames from the
   [shortcut construction](StiefelAugmentation/README.md). Let a and b be their
   padded and original distances at β = 1. Then 0 < a < b, and adding one zero
@@ -50,12 +53,14 @@ càdlàg Markov process at deterministic times.
   When r < g + √(2bg), the embedded chain almost surely visits each tree
   only finitely often from every finite start. The independent exponential clocks
   rule out explosion.
-- **Tampered elephant walks.** Sparse tampering can make the raw position escape
-  the √n scale along a subsequence. For a random schedule, no
-  deterministic centering makes the √n-scaled marginals tight under the joint law.
-  At criticality, a third example converges in law to a point mass at zero on
-  the √(n log n) scale. These examples leave other readings of “qualitatively”
-  in Problem 1.13 unresolved.
+- **Tampered elephant walks.** In Example A, sparse tampering drives the raw
+  position beyond the √n scale along a subsequence, a growth effect already
+  covered by Shiozawa (2022). In Example B, one fair coin chooses A’s schedule
+  or no tampering for the entire walk. No deterministic centering makes the
+  √n-scaled marginals tight under the joint law. At criticality, Example C
+  converges in law to zero on the √(n log n) scale. It uses the general masks
+  of equations (1.3)–(1.4) because it fails the nesting condition in Definitions
+  1.1–1.2. Other interpretations of Problem 1.13 remain open.
 - **Thinned exponential series.** Thin the alternating series for exp(−x).
   Keep the constant term, odd degrees in A with 1 in A, and positive even
   degrees in B. If the first missing degree is even, the reciprocal has
