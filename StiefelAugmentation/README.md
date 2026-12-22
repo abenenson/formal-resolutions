@@ -1,8 +1,9 @@
 # One extra row can shorten a Stiefel path
 
-For **every p < n < 2p**, two joined orthonormal p-frames in ℝⁿ become strictly closer
-when one zero row is appended. The same pair works on an interval ending at β = 1,
-which disproves Conjecture 6.2. The smallest example takes **(e₁, e₂) to (e₃, −e₂)**.
+For **every p < n < 2p**, there exist two joined orthonormal p-frames in ℝⁿ
+that become strictly closer when one zero row is appended. The same pair works
+on an interval ending at β = 1, which disproves Conjecture 6.2.
+The smallest example takes **(e₁, e₂) to (e₃, −e₂)**.
 In four dimensions the first column can turn toward e₃ while the second turns through e₄.
 
 | Question | Lean results | Provenance |

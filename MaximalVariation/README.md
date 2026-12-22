@@ -6,7 +6,10 @@
 
 The near-box and smooth counterexamples are two local strengthenings.
 
-Two centered boxes disprove [Carneiro and Weigt, Conjecture 1.1](https://arxiv.org/pdf/2610.18544v1#page=2).
+[Carneiro and Weigt’s Conjecture 1.1](https://arxiv.org/pdf/2610.18544v1#page=2)
+asks whether maximal convolution with any radially nonincreasing probability
+density on the line preserves the input’s total variation as an upper bound.
+A mixture of two centered boxes disproves this for functions of bounded variation.
 For **every** radius ratio $L\gt 1$ and tolerance $\varepsilon\gt 0$, an even, radially
 nonincreasing probability density within $\varepsilon$ of the unit box in $L^1$
 increases variation under maximal convolution. The same input works for a
@@ -52,8 +55,9 @@ indicators, log-concave densities or larger constants.
 
 Import `MaximalVariation` for the [collection interface](../MaximalVariation.lean).
 Its five upstream definitions and six local definitions are Lean abbreviations.
-The consumer checks definitional equality with `PaperLib.MeasureTheory` by
-`rfl`, including the implicit arguments of the operators. Thus
+The consumer uses `rfl` to check definitional equality with the local copy of
+`PaperLib.MeasureTheory` in [Basic.lean](Basic.lean), including the operators’
+implicit arguments. It does not import an external PaperLib package. Thus
 `MaximalVariation.refutation` applies directly to the original conjecture.
 The two existence theorems are aliases with unchanged types.
 `MaximalVariation.twoBox_gap` gives the strict bound for the fixed mixture above.

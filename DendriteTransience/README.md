@@ -1,6 +1,8 @@
 # Dendrite transience
 
-For every finite start and positive constant rates with **r < g + √(2bg)**,
+Let r be the rate of leaf retraction, g the total rate of growth at a leaf
+and b the rate at which a missing sibling appears. Assume all three rates
+are positive and constant. If **r < g + √(2bg)**, then from every finite start
 the embedded chain almost surely visits each tree only finitely often.
 Its exponential holding times almost surely sum to infinity.
 
@@ -10,8 +12,8 @@ Its exponential holding times almost surely sum to infinity.
 
 The paper calls this regime supercritical. At g = 1 its conjecture concerns
 the white strip b > 2 and 3 < r < 1 + √(2b). Restoring units gives b > 2g
-and 3g < r < g + √(2bg). The proof also covers r = 3g for b > 2g.
-The threshold itself is excluded.
+and 3g < r < g + √(2bg). The theorem `boundary` covers the edge
+r = 3g for b > 2g. The critical curve r = g + √(2bg) remains excluded.
 
 ## Model and proof
 

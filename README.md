@@ -9,7 +9,7 @@ Each entry explains the key step of the proof and which parts of the original qu
 | Question | Answer | Formal statement | Provenance |
 | --- | --- | --- | --- |
 | [Carneiro and Weigt, Conjecture 1.1](https://arxiv.org/pdf/2610.18544v1#page=2) | [Maximal convolution can increase variation](MaximalVariation/README.md) | [Three theorems](MaximalVariation/Results.lean) | Exact upstream Lean header |
-| [Mataigne, Absil and Miolane, Conjecture 6.2](https://arxiv.org/pdf/2408.07072v1#page=16) | [One zero row shortens intrinsic distance](StiefelAugmentation/README.md) | [General shortcut and negation](StiefelAugmentation/Results.lean) | Self-contained Mathlib formalization of source paper |
+| [Mataigne, Absil and Miolane, Conjecture 6.2](https://arxiv.org/pdf/2408.07072v1#page=16) | [One zero row can shorten intrinsic distance](StiefelAugmentation/README.md) | [General shortcut and negation](StiefelAugmentation/Results.lean) | Self-contained Mathlib formalization of source paper |
 | [Senen–Cerda, Conjecture 5](https://arxiv.org/pdf/2412.12413v1#page=19) | [Restricting measurements costs at most a factor of two](SubspaceMeasurement/README.md) | [Comparison and ratio bounds](SubspaceMeasurement/Results.lean) | Self-contained Mathlib formalization of source paper |
 | [Nugent, Page and Andreae, §8, Figure 11](https://arxiv.org/pdf/2612.18738v1#page=30) | [Supercritical dendrite transience](DendriteTransience/README.md) | [Jump chain and non-explosion](DendriteTransience/Results.lean) | Self-contained Mathlib formalization of source paper |
 | [Mulay, Sahasrabudhe and Thacker, Problem 1.13](https://arxiv.org/pdf/2607.28614v1#page=8) | [Sparse tampering can change the elephant walk’s scale](TamperedElephant/README.md) | [Raw, joint-law and critical limits](TamperedElephant/Results.lean) | Self-contained Mathlib formalization of source paper |
@@ -37,7 +37,7 @@ càdlàg Markov process at deterministic times.
 ## Check a result
 
 - **Maximal variation.** A mixture of two centered boxes disproves the general
-  assertion for radially decreasing kernels. This leaves the centered single-box case unresolved.
+  assertion for radially nonincreasing kernels. This leaves the centered single-box case unresolved.
 - **Stiefel distance.** For every p < n < 2p, fix the pair of frames from the
   [shortcut construction](StiefelAugmentation/README.md). Let a and b be their
   padded and original distances at β = 1. Then 0 < a < b, and adding one zero
@@ -45,8 +45,9 @@ càdlàg Markov process at deterministic times.
 - **Subspace measurement.** The factor-two comparison holds for mixed states.
   For 1 ≤ r ≤ n, the subspace optimum is positive and the worst ratio is at most
   2 − 2/(r² + 1). Whether a uniform factor of one suffices remains open.
-- **Dendrite transience.** Throughout the supercritical regime r < g + √(2bg)
-  for positive constant rates, the embedded chain almost surely visits each tree
+- **Dendrite transience.** Let r, g and b denote the positive constant rates
+  of leaf retraction, growth at a leaf and addition of a missing sibling.
+  When r < g + √(2bg), the embedded chain almost surely visits each tree
   only finitely often from every finite start. The independent exponential clocks
   rule out explosion.
 - **Tampered elephant walks.** Sparse tampering can make the raw position escape
@@ -55,9 +56,23 @@ càdlàg Markov process at deterministic times.
   At criticality, a third example converges in law to a point mass at zero on
   the √(n log n) scale. These examples leave other readings of “qualitatively”
   in Problem 1.13 unresolved.
-- **Thinned exponential series.** If the first missing positive degree is even,
-  every coefficient of the reciprocal is nonnegative. Above the gap, each odd
-  or even term may be kept or dropped independently.
+- **Thinned exponential series.** Thin the alternating series for exp(−x).
+  Keep the constant term, odd degrees in A with 1 in A, and positive even
+  degrees in B. If the first missing degree is even, the reciprocal has
+  nonnegative coefficients for every choice of later terms.
+
+## Use the collection
+
+For a Lean 4.36.0 project beside this checkout, add the following dependency
+to your `lakefile.toml`. Use the same [Mathlib revision](lakefile.toml) in both projects.
+
+```toml
+[[require]]
+name = "formal-resolutions"
+path = "../formal-resolutions"
+```
+
+Then import the collection and inspect the results.
 
 ```lean
 import FormalResolutions
